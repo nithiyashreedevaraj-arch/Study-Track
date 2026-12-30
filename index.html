@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StudyTrack - Student Task Management System</title>
+<meta name="claude:search" content="StudyTrack is a student task manager. Register a demo account, then add, edit, filter and track study tasks on a simple dashboard. It is a to-do list and homework planner.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <span class="brand">StudyTrack</span>
+  <nav id="nav" hidden>
+    <button class="nav-button" data-view="dashboard">Dashboard</button>
+    <button class="nav-button" data-view="tasks">My Tasks</button>
+    <button class="nav-button" data-view="form">+ Add Task</button>
+    <button class="nav-button" id="logout">Logout</button>
+  </nav>
+</header>
+<main class="container">
+  <div id="alert" class="alert" role="status" hidden></div>
+
+  <section id="login" class="auth-card">
+    <h1>Welcome back</h1><p class="muted">Log in to organize your student life.</p>
+    <form id="loginForm" class="stack">
+      <label>Email<input type="email" name="email" required></label>
+      <label>Password<input type="password" name="password" required></label>
+      <button class="btn">Login</button>
+    </form>
+    <p class="muted center">New student? <button class="link" data-view="register">Create an account</button></p>
+  </section>
+
+  <section id="register" class="auth-card" hidden>
+    <h1>Create your account</h1><p class="muted">Demo account, saved only in this browser.</p>
+    <form id="registerForm" class="stack">
+      <label>Full name<input name="name" required maxlength="60"></label>
+      <label>Email<input type="email" name="email" required></label>
+      <label>Password<input type="password" name="password" required minlength="8"></label>
+      <label>Confirm password<input type="password" name="confirm" required minlength="8"></label>
+      <button class="btn">Register</button>
+    </form>
+    <p class="muted center">Already registered? <button class="link" data-view="login">Login</button></p>
+  </section>
+
+  <div id="dashboard" hidden>
+    <h1 id="hello"></h1><p class="muted">Here is your academic task overview.</p>
+    <section id="stats" class="stats"></section>
+    <section class="panel"><h2>Upcoming tasks</h2><div id="upcoming"></div></section>
+  </div>
+
+  <div id="tasks" hidden>
+    <h1>My Tasks</h1>
+    <form id="filters" class="filters">
+      <input name="search" placeholder="Search task title">
+      <select name="category"></select>
+      <select name="priority"><option value="">All priorities</option><option>Low</option><option>Medium</option><option>High</option></select>
+      <select name="status"><option value="">All statuses</option><option>Pending</option><option>In Progress</option><option>Completed</option></select>
+      <button type="reset" class="btn btn-light">Reset</button>
+    </form>
+    <section class="panel"><div id="list" class="table-wrap"></div></section>
+  </div>
+
+  <section id="form" class="form-card" hidden>
+    <h1 id="formTitle">Create a task</h1>
+    <form id="taskForm" class="stack">
+      <label>Task title<input name="title" required maxlength="120"></label>
+      <label>Description<textarea name="description" rows="4" maxlength="1000"></textarea></label>
+      <div class="form-grid">
+        <label>Category<input name="category" placeholder="College / Personal / Project"></label>
+        <label>Due date<input type="date" name="due" required></label>
+        <label>Priority<select name="priority"><option>Low</option><option selected>Medium</option><option>High</option></select></label>
+        <label>Status<select name="status"><option>Pending</option><option>In Progress</option><option>Completed</option></select></label>
+      </div>
+      <button class="btn">Save task</button>
+    </form>
+  </section>
+</main>
+<footer>StudyTrack · Student Task Management System</footer>
+<script src="app.js"></script>
+</body>
+</html>
